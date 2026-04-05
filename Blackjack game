@@ -1,0 +1,217 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": [],
+      "authorship_tag": "ABX9TyP/Z/CR3Pe53WVQLN5NdUB6",
+      "include_colab_link": true
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "view-in-github",
+        "colab_type": "text"
+      },
+      "source": [
+        "<a href=\"https://colab.research.google.com/github/pramanikamal762-jpg/Blackjack-game/blob/main/Blackjack%20game\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 1,
+      "metadata": {
+        "id": "3F_3FkTEijJB"
+      },
+      "outputs": [],
+      "source": [
+        "import random\n",
+        "card_categories =['Hearts','Diamonds','Clubs','Spades']\n",
+        "cards_list =['Ace','2','3','4','5','6','7','8','9','10','Jack','Queen','King']\n",
+        "deck =[(card,category) for category in card_categories for card in cards_list]"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 2,
+      "metadata": {
+        "id": "WOY3IRxNfG4G"
+      },
+      "outputs": [],
+      "source": [
+        "def card_value(card):\n",
+        "  if card[0] in ['Jack','Queen','King']:\n",
+        "    return 10\n",
+        "  elif card[0]=='Ace':\n",
+        "    return 11\n",
+        "  else:\n",
+        "     return int(card[0])"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 3,
+      "metadata": {
+        "id": "E1_4EchxC7Bl"
+      },
+      "outputs": [],
+      "source": [
+        "random.shuffle(deck)\n",
+        "player_card=[deck.pop(),deck.pop()]\n",
+        "dealer_card=[deck.pop(),deck.pop()]"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 4,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "RUkv-L5TIi_Y",
+        "outputId": "5cc7fd18-8299-4379-f515-912a8bc15e05"
+      },
+      "outputs": [
+        {
+          "name": "stdout",
+          "output_type": "stream",
+          "text": [
+            "cards player has: [('7', 'Hearts'), ('Queen', 'Hearts')]\n",
+            "score of the player: 17\n",
+            "\n",
+            "\n",
+            "what do you want?[\"play\" to request another card,\"stop\" to stop]:stop\n"
+          ]
+        }
+      ],
+      "source": [
+        "while True:\n",
+        "  player_score=sum(card_value(card) for card in player_card)\n",
+        "  dealer_score=sum(card_value(card) for card in dealer_card)\n",
+        "  print(\"cards player has:\",player_card)\n",
+        "  print(\"score of the player:\",player_score)\n",
+        "  print(\"\\n\")\n",
+        "  choice=input('what do you want?[\"play\" to request another card,\"stop\" to stop]:').lower()\n",
+        "  if choice==\"play\":\n",
+        "    new_card=deck.pop()\n",
+        "    player_card.append(new_card)\n",
+        "  elif choice==\"stop\":\n",
+        "   break\n",
+        "  else:\n",
+        "    print(\"invalid choice.please try again.\")\n",
+        "    continue\n",
+        "\n",
+        "  if player_score>21:\n",
+        "     print(\"card dealer has:\",dealer_card)\n",
+        "     print(\"score of the dealer:\",dealer_score)\n",
+        "     print(\"card player has:\",player_card)\n",
+        "     print(\"score of the player:\", player_card)\n",
+        "     print(\"dealer wins (player loss because player score is exceeding 21)\")\n",
+        "     break"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "#dealer has to draw cards now\n",
+        "while dealer_score < 17:\n",
+        "    new_card = deck.pop()\n",
+        "    dealer_card.append(new_card)\n",
+        "    dealer_score += card_value(new_card)\n",
+        "\n",
+        "print(\"Cards Dealer Has:\", dealer_card)\n",
+        "print(\"Score Of The Dealer:\", dealer_score)\n",
+        "print(\"\\n\")"
+      ],
+      "metadata": {
+        "id": "Ae0GWM9kdLxm",
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "outputId": "1b1ec570-9aeb-4276-c12e-da20e593d08d"
+      },
+      "execution_count": 5,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Cards Dealer Has: [('5', 'Hearts'), ('2', 'Spades'), ('3', 'Hearts'), ('King', 'Hearts')]\n",
+            "Score Of The Dealer: 20\n",
+            "\n",
+            "\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "#decision wala code hai ye omggg who will win guess karna\n",
+        "if dealer_score > 21:\n",
+        "    print(\"Cards Dealer Has:\", dealer_card)\n",
+        "    print(\"Score Of The Dealer:\", dealer_score)\n",
+        "    print(\"Cards Player Has:\", player_card)\n",
+        "    print(\"Score Of The Player:\", player_score)\n",
+        "    print(\"Player wins (Dealer Loss Because Dealer Score is exceeding 21)\")\n",
+        "elif player_score > dealer_score:\n",
+        "    print(\"Cards Dealer Has:\", dealer_card)\n",
+        "    print(\"Score Of The Dealer:\", dealer_score)\n",
+        "    print(\"Cards Player Has:\", player_card)\n",
+        "    print(\"Score Of The Player:\", player_score)\n",
+        "    print(\"Player wins (Player Has High Score than Dealer)\")\n",
+        "elif dealer_score > player_score:\n",
+        "    print(\"Cards Dealer Has:\", dealer_card)\n",
+        "    print(\"Score Of The Dealer:\", dealer_score)\n",
+        "    print(\"Cards Player Has:\", player_card)\n",
+        "    print(\"Score Of The Player:\", player_score)\n",
+        "    print(\"Dealer wins (Dealer Has High Score than Player)\")\n",
+        "else:\n",
+        "    print(\"Cards Dealer Has:\", dealer_card)\n",
+        "    print(\"Score Of The Dealer:\", dealer_score)\n",
+        "    print(\"Cards Player Has:\", player_card)\n",
+        "    print(\"Score Of The Player:\", player_score)\n",
+        "    print(\"It's a tie.\")"
+      ],
+      "metadata": {
+        "id": "b612NxTRdNCS",
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "outputId": "1f6101cb-2096-49a3-862d-2bc14c15a21a"
+      },
+      "execution_count": 6,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Cards Dealer Has: [('5', 'Hearts'), ('2', 'Spades'), ('3', 'Hearts'), ('King', 'Hearts')]\n",
+            "Score Of The Dealer: 20\n",
+            "Cards Player Has: [('7', 'Hearts'), ('Queen', 'Hearts')]\n",
+            "Score Of The Player: 17\n",
+            "Dealer wins (Dealer Has High Score than Player)\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [],
+      "metadata": {
+        "id": "dxoeCCJnjFdd"
+      },
+      "execution_count": null,
+      "outputs": []
+    }
+  ]
+}
